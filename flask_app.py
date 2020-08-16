@@ -3,7 +3,7 @@
 
 from flask import Flask, redirect, render_template, request, url_for
 from flask_sqlalchemy import SQLAlchemy
-from flask_login import login_user, LoginManager, UserMixin, logout_user, login_required
+from flask_login import login_user, LoginManager, UserMixin, logout_user, login_required, current_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
 app = Flask(__name__)
@@ -72,11 +72,39 @@ app.config["SQLALCHEMY_DATABASE_URI"] = SQLALCHEMY_DATABASE_URI
 app.config["SQLALCHEMY_POOL_RECYCLE"] = 299
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
-@app.route("/", methods=["GET", "POST"])
+# Define home view
+@app.route("/")
+def home():
+    return render_template("home.html")
+
+# Define about view
+@app.route("/about/")
+def about():
+    return render_template("about.html")
+
+# Define services view
+@app.route("/services/")
+def services():
+    return render_template("services.html")
+
+# Define contact view
+@app.route("/contact/")
+def contact():
+    return render_template("contact.html")
+
+# Define paperwork view
+@app.route("/paperwork/")
+def paperwork():
+    return render_template("paperwork.html")
+
+@app.route("/blog/", methods=["GET", "POST"])
 def index():
     if request.method == "GET":
         # return render_template("main_page.html", comments=comments)
         return render_template("main_page.html", comments=Comment.query.all())
+    if not current_user.is_authenticated:
+        return redirect(url_for('blog'))
+
     comment = Comment(content=request.form["contents"])
     db.session.add(comment)
     db.session.commit()
@@ -96,12 +124,12 @@ def login():
         return render_template("login_page.html", error=True)
 
     login_user(user)
-    return redirect(url_for('index'))
+    return redirect(url_for('home'))
 
 @app.route("/logout/")
 @login_required
 def logout():
     logout_user()
-    return redirect(url_for('index'))
+    return redirect(url_for('home'))
 
 

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>A Better Day Counseling</title>
+	<link rel="stylesheet" type="text/css" href="/static/styles/styles.css">
+	<link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+	<div class="navigation">
+		<ul class="navigation">
+			<li class="active"><a href="#Casey">Home</a></li>
+			<li><a href="/about/">About</a></li>
+			<li><a href="/services/">Our Services</a></li>
+			<li><a href="/contact/">Contact</a></li>
+			<li><a href="/paperwork/">Paperwork</a></li>
+
+		</ul>
+	</div>
+
+	<div id="content">
+	    {% block content %}{% endblock %}
+
+		<img class="headshot" src="/static/images/Courtney.png" height=600 style="display: block; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto;">
+		<div id="contact">
+			<h1>Contact</h1>
+			<p>We would love to hear from you. You can contact us at <br>
+			    Courtney Day-Gierke, LPCC
+				(505) 259-5761<br>
+				<a href="mailto:abetterdayabq@gmail.com">abetterdayabq@gmail.com</a></p>
+
+		</div>
+	</div>
+
+</body>
+</html>
