@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+	<div class="bannor">
+		<h1><br>Billing Queries<br><br></h1>
+	</div>
+
+	<div class="our-content">
+    	<div class="billing-query">
+
+        {% if current_user.is_authenticated %}
+            <ul class="navigation">
+    			<li><a href="/paperwork/billing/form/">Fill out form</a></li>
+    			<li><a href="/paperwork/billing/query/">Queries</a></li>
+    		</ul>
+
+        {% endif %}
+        </div>
+    </div>
+
+{% endblock %}
+

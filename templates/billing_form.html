@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block content %}
+
+	<div class="bannor">
+		<h1><br>Billing Form<br><br></h1>
+	</div>
+
+	<div class="our-content">
+    	<div class="billing-query">
+
+        {% if current_user.is_authenticated %}
+        <div class="row">
+            <form action="." method="POST">
+                <textarea name="client-id" placeholder="Enter Client ID" class="form-control"></textarea>
+                <textarea name="date" placeholder="Date of session YYYY-MM-DD" class="form-control"></textarea>
+                <textarea name="counselor" placeholder="Counselor" class="form-control"></textarea>
+                <textarea name="time" placeholder="Length of session" class="form-control"></textarea>
+                <textarea name="mileage" placeholder="Mileage" class="form-control"></textarea>
+                <textarea name="billed" placeholder="Billed (y or n)" class="form-control"></textarea>
+                <textarea name="paid" placeholder="Paid (y or n)" class="form-control"></textarea>
+                <textarea name="rate" placeholder="Rate" class="form-control"></textarea>
+                <textarea name="earned" placeholder="Earned" class="form-control"></textarea>
+                <textarea name="payment_method" placeholder="Payment Method" class="form-control"></textarea>
+                <textarea name="notes" placeholder="Notes" class="form-control"></textarea>
+
+                <input type="submit" class="btn btn-success" value="Submit Info">
+                <!--<script type="text/javascript">alert(" {{ infoList }} ");</script>-->
+
+                <!--id = db.Column(db.Integer, primary_key=True)-->
+                <!--date = db.Column(db.DateTime)-->
+                <!--client_id = db.Column(db.String(50))-->
+                <!--counselor = db.Column(db.String(50))-->
+                <!--time = db.Column(db.Float)-->
+                <!--mileage = db.Column(db.Float)-->
+                <!--billed = db.Column(db.Boolean)-->
+                <!--paid = db.Column(db.Boolean)-->
+                <!--rate = db.Column(db.Float)-->
+                <!--earned = db.Column(db.Float)-->
+                <!--payment_method = db.Column(db.String(50))-->
+                <!--notes = db.Column(db.String(1000))-->
+
+            </form>
+        </div>
+
+        {% endif %}
+        </div>
+    </div>
+
+{% endblock %}
+
