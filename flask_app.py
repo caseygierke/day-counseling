@@ -5,7 +5,14 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_login import login_user, LoginManager, UserMixin, logout_user, login_required, current_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
+# --------------------------------------
 # Define functions
+# --------------------------------------
+
+# Define logTo
+def logTo(message):
+    with open("/home/caseygierke/DayCounseling/pythonlog.txt", "a") as f:
+        f.write(f"{datetime.datetime.now()}: {message}\n")
 
 # Define checkNone
 def checkNone(object):
@@ -13,6 +20,30 @@ def checkNone(object):
         return None
     else:
         return object
+
+# # # Define getPrevious
+# def getPrevious(column, client):
+#     if column == None:
+#         # Query the last Payment_method for client
+#         previousSession = Billing.query.filter(Billing.client_id == client).order_by(Billing.date.desc()).first()
+
+#         # Check that there was a previous session
+#         if previousSession != None:
+#             # Update the Rate variable from the query results
+#             logTo(f'column: {column}, previousSession: {previousSession}, {dir(previousSession)}')
+#             return previousSession.column
+#     else:
+#         return column
+
+# Define
+# def getInput(column):
+#     column=request.form.get(f'"{column}"')
+#     # Check date
+#     return = checkNone(column)
+
+# --------------------------------------
+# INPUTS
+# --------------------------------------
 
 app = Flask(__name__)
 app.config["DEBUG"] = True
@@ -23,19 +54,17 @@ app.secret_key = "oewjisdfklmxciejsdfkl"
 login_manager = LoginManager()
 login_manager.init_app(app)
 
-# class Comment(db.Model):
-
-#     __tablename__ = "comments"
-
-#     id = db.Column(db.Integer, primary_key=True)
-#     content = db.Column(db.String(4096))
+# Previous Comment class
+class Comment(db.Model):
+    __tablename__ = "comments"
+    id = db.Column(db.Integer, primary_key=True)
+    content = db.Column(db.String(4096))
 
 class Billing(db.Model):
 
     __tablename__ = "billing"
 
     id = db.Column(db.Integer, primary_key=True)
-    # date = db.Column(db.DateTime, default=datetime.datetime.utcnow)
     date = db.Column(db.DateTime, default=datetime.datetime.utcnow() - datetime.timedelta(hours=6))
     client_id = db.Column(db.String(50))
     counselor = db.Column(db.String(50), default='CDG')
@@ -116,43 +145,78 @@ def billing():
 def billing_form():
 
     if request.method == "GET":
-        # return render_template("main_page.html", comments=comments)
         return render_template("billing_form.html")
 
     if not current_user.is_authenticated:
         return redirect(url_for("/"))
 
-    # Get fields from form
+    # Get fields from html form
+
+    # Client_id
     Client_id=request.form.get("client-id")
-    Date=request.form.get("date")
-    # Check date
-    Date = checkNone(Date)
-    Counselor=request.form.get("counselor")
-    # Check date
-    Counselor = checkNone(Counselor)
-    Time=request.form.get("time")
-    # Check date
-    Time = checkNone(Time)
-    Mileage=request.form.get("mileage")
-    # Check date
-    Time = checkNone(Time)
-    Billed=request.form.get("billed")
-    # Check Billed
-    Billed == checkNone(Billed)
-    Paid=request.form.get("paid")
-    # Check date
-    Paid = checkNone(Paid)
-    Rate=request.form.get("rate")
-    # Check date
-    Rate = checkNone(Rate)
-    Earned=request.form.get("earned")
-    # Check date
-    Earned = checkNone(Earned)
-    if Earned != None and Rate != None and Time != None:
-        Earned = Rate*Time
-    Payment_method=request.form.get("payment_method")
-    # Check date
-    Payment_method = checkNone(Payment_method)
+
+    # Date
+    Date=checkNone(request.form.get("date"))
+
+    # Counselor
+    Counselor=checkNone(request.form.get("counselor"))
+
+    # Time
+    Time=checkNone(request.form.get("time"))
+
+    # Mileage
+    Mileage=checkNone(request.form.get("mileage"))
+
+    # Billed
+    Billed=checkNone(request.form.get("billed"))
+
+    # Paid
+    Paid=checkNone(request.form.get("paid"))
+
+    # Rate
+    Rate=checkNone(request.form.get("rate"))
+    # Check if there is a previous rate
+    if Rate == None:
+        # Query the last rate the client paid
+        previousSession = Billing.query.filter(Billing.client_id == Client_id).order_by(Billing.date.desc()).first()
+        logTo(f"previousSession: {previousSession} {dir(previousSession)}")
+
+        # Check that there was a previous session
+        if previousSession != None:
+            # Update the Rate variable from the query results
+            Rate = previousSession.rate
+
+    # Earned
+    Earned=checkNone(request.form.get("earned"))
+    # Check that there is not a supplied value for earned and that we know something about rate
+    if Earned == None and Rate != None:
+        # Check if we have a time value
+        if Time != None:
+
+            # Update the Time and Rate variables to be a float
+            Time = float(Time)
+            Rate = float(Rate)
+            # logTo(f"Time: {Time}, {type(Time)}, Rate: {Rate}, {type(Rate)}")
+
+            # Calculate earnings
+            Earned = Rate*Time
+        else:
+            # Assume time is 1 hour
+            Earned = Rate*1
+
+    # Payment_method
+    Payment_method=checkNone(request.form.get("payment_method"))
+    # Check if there is a previous Payment_method
+    if Payment_method == None:
+        # Query the last Payment_method for client
+        previousSession = Billing.query.filter(Billing.client_id == Client_id).order_by(Billing.date.desc()).first()
+
+        # Check that there was a previous session
+        if previousSession != None:
+            # Update the Rate variable from the query results
+            Payment_method = previousSession.payment_method
+
+    # Notes
     Notes=request.form.get("notes")
 
     # Build Billing call with appropriate column calls
@@ -178,9 +242,21 @@ def billing_form():
     return redirect(url_for('billing'))
 
 # Define billing query view
-@app.route("/paperwork/billing/query/")
+@app.route("/paperwork/billing/query/", methods=["GET", "POST"])
 def billing_query():
-    return render_template("billing_query.html")
+
+    # Get data from database
+    allRecords = Billing.query.all()
+    billedRecords = Billing.query.filter(Billing.billed == 'n')
+    unpaidRecords = Billing.query.filter(Billing.paid == 'n').group_by(Billing.client_id)
+    previousRate = Billing.query.filter(Billing.client_id == 'max').order_by(Billing.date.desc()).limit(1)
+
+    if request.method == "GET":
+        return render_template("billing_query.html",
+                    allRecords=allRecords, billedRecords=billedRecords, unpaidRecords=unpaidRecords, previousRate=previousRate)
+
+    if not current_user.is_authenticated:
+        return redirect(url_for("/"))
 
 @app.route("/blog/", methods=["GET", "POST"])
 def index():

@@ -9,10 +9,56 @@
     	<div class="billing-query">
 
         {% if current_user.is_authenticated %}
-            <ul class="navigation">
-    			<li><a href="/paperwork/billing/form/">Fill out form</a></li>
-    			<li><a href="/paperwork/billing/query/">Queries</a></li>
-    		</ul>
+
+            <!--Link back to billing-->
+            <a href="/paperwork/billing/">Back to Billing</a>
+
+            <!--Get all entries-->
+            <p>All Results</p>
+            <div class="container">
+                {% for record in allRecords %}
+                    <div class="row">
+                        {{ record.client_id, record.billed, record.paid }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <!--Get those that need to be billed-->
+            <p>Need to bill</p>
+            <div class="container">
+                {% for record in billedRecords %}
+                    {% if record.billed == 'n' %}
+                        <div class="row">
+                            {{ record.client_id, record.billed, record.paid }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!--Get those that need to be billed again-->
+            <p>Haven't been paid yet so need to bill again</p>
+            <div class="container">
+                {% for record in unpaidRecords %}
+                    {% if record.paid == 'n' %}
+                        <div class="row">
+                            {{ record.client_id, record.billed, record.paid }}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <!--View previousRate-->
+            <p>Check previousRate variable</p>
+            <div class="container">
+                {% for record in previousRate %}
+
+                    <div class="row">
+                        {{ record.client_id, record.rate, record.date }}
+                        <!--{{ previousRate }}-->
+                    </div>
+
+                {% endfor %}
+            </div>
 
         {% endif %}
         </div>

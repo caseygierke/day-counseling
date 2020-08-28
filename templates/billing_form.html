@@ -24,20 +24,16 @@
                 <textarea name="notes" placeholder="Notes" class="form-control"></textarea>
 
                 <input type="submit" class="btn btn-success" value="Submit Info">
-                <!--<script type="text/javascript">alert(" {{ infoList }} ");</script>-->
 
-                <!--id = db.Column(db.Integer, primary_key=True)-->
-                <!--date = db.Column(db.DateTime)-->
-                <!--client_id = db.Column(db.String(50))-->
-                <!--counselor = db.Column(db.String(50))-->
-                <!--time = db.Column(db.Float)-->
-                <!--mileage = db.Column(db.Float)-->
-                <!--billed = db.Column(db.Boolean)-->
-                <!--paid = db.Column(db.Boolean)-->
-                <!--rate = db.Column(db.Float)-->
-                <!--earned = db.Column(db.Float)-->
-                <!--payment_method = db.Column(db.String(50))-->
-                <!--notes = db.Column(db.String(1000))-->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        {% for message in messages %}
+                            <!-- Do something with the message -->
+                            {{ message }}
+
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
 
             </form>
         </div>
