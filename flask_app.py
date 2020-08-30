@@ -44,6 +44,7 @@ class Comment(db.Model):
     __tablename__ = "comments"
     id = db.Column(db.Integer, primary_key=True)
     content = db.Column(db.String(4096))
+    posted = db.Column(db.DateTime, default=datetime.datetime.now)
 
 class Billing(db.Model):
 
@@ -250,7 +251,7 @@ def index():
     if request.method == "GET":
         # return render_template("main_page.html", comments=comments)
         # return render_template("main_page.html", comments=Comment.query.all())
-        return render_template("main_page.html", comments=Comment.query.all(), timestamp=datetime.datetime.now())
+        return render_template("main_page.html", comments=Comment.query.all())
     if not current_user.is_authenticated:
         return redirect(url_for('blog'))
 
