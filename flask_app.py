@@ -2,6 +2,7 @@
 import datetime
 from flask import Flask, redirect, render_template, request, url_for
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 from flask_login import login_user, LoginManager, UserMixin, logout_user, login_required, current_user
 from werkzeug.security import check_password_hash, generate_password_hash
 
@@ -21,26 +22,6 @@ def checkNone(object):
     else:
         return object
 
-# # # Define getPrevious
-# def getPrevious(column, client):
-#     if column == None:
-#         # Query the last Payment_method for client
-#         previousSession = Billing.query.filter(Billing.client_id == client).order_by(Billing.date.desc()).first()
-
-#         # Check that there was a previous session
-#         if previousSession != None:
-#             # Update the Rate variable from the query results
-#             logTo(f'column: {column}, previousSession: {previousSession}, {dir(previousSession)}')
-#             return previousSession.column
-#     else:
-#         return column
-
-# Define
-# def getInput(column):
-#     column=request.form.get(f'"{column}"')
-#     # Check date
-#     return = checkNone(column)
-
 # --------------------------------------
 # INPUTS
 # --------------------------------------
@@ -48,7 +29,11 @@ def checkNone(object):
 app = Flask(__name__)
 app.config["DEBUG"] = True
 
+# Create a db object
 db = SQLAlchemy(app)
+
+# Create a migration
+migrate = Migrate(app, db)
 
 app.secret_key = "oewjisdfklmxciejsdfkl"
 login_manager = LoginManager()
@@ -104,7 +89,9 @@ SQLALCHEMY_DATABASE_URI = "mysql+mysqlconnector://{username}:{password}@{hostnam
     username="caseygierke",
     password="m3ntalH3!",
     hostname="caseygierke.mysql.pythonanywhere-services.com",
+    # databasename="caseygierke$comments",
     databasename="caseygierke$better_day_billing",
+    # databasename="caseygierke$dummyempty",
 )
 app.config["SQLALCHEMY_DATABASE_URI"] = SQLALCHEMY_DATABASE_URI
 app.config["SQLALCHEMY_POOL_RECYCLE"] = 299
@@ -262,7 +249,8 @@ def billing_query():
 def index():
     if request.method == "GET":
         # return render_template("main_page.html", comments=comments)
-        return render_template("main_page.html", comments=Comment.query.all())
+        # return render_template("main_page.html", comments=Comment.query.all())
+        return render_template("main_page.html", comments=Comment.query.all(), timestamp=datetime.datetime.now())
     if not current_user.is_authenticated:
         return redirect(url_for('blog'))
 
@@ -292,5 +280,4 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for('home'))
-
 
