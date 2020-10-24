@@ -127,6 +127,11 @@ def contact():
 def paperwork():
     return render_template("paperwork.html")
 
+# Define paperwork view
+@app.route("/emdr/")
+def emdr():
+    return render_template("emdr.html")
+
 # Define billing view
 @app.route("/paperwork/billing/")
 def billing():
@@ -266,20 +271,23 @@ def index():
 
 @app.route("/login/", methods=["GET", "POST"])
 def login():
+
+    # Check request method
     if request.method == "GET":
         return render_template("login_page.html", error=False)
 
-    # username = request.form["username"]
-    # if username not in all_users:
-    #     return render_template("login_page.html", error=True)
+    # Get user from form
     user = load_user(request.form["username"])
+
+    # Return if no user is entered
     if user is None:
         return render_template("login_page.html", error=True)
-    user = all_users[username]
 
+    # Return to login page if password does not match
     if not user.check_password(request.form["password"]):
         return render_template("login_page.html", error=True)
 
+    # Log user in if correct
     login_user(user)
     return redirect(url_for('home'))
 
@@ -288,5 +296,3 @@ def login():
 def logout():
     logout_user()
     return redirect(url_for('home'))
-
-

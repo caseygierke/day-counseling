@@ -1,39 +1,39 @@
 @import url('https://fonts.googleapis.com/css?family=Raleway');
 
 body {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Times New Roman';
     line-height: 2.5em;
     font-weight: 900;
     padding-bottom: 80px;
-    /*background-image: url(../images/2018-11-10_141522.jpg);*/
     background-size: cover;
     text-align: center;
     background-attachment: fixed;
+    background-image:
+        radial-gradient(
+          #ff3c00,
+          #942503
+        );
 }
 
 p {
     text-align: center;
-    color: #76D7C4;
-    text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
 
 .bannor {
-    /*background-image: url(../images/2016-04-23_174527.jpg);*/
     background-size: 900px 200px;
     margin: auto;
     text-align: center;
-
 }
 
 .our-content {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Times New Roman';
     font-weight: 900;
+    width: 80%;
     max-width: 600px;
     margin: auto;
     line-height: 2.5em;
     padding-top: 71px;
     padding-bottom: 80px;
-    background-color: rgba(24,34,224,0.65);
 }
 
 button:hover {
@@ -45,7 +45,6 @@ button:hover {
   margin: 0;
   padding: 0;
   overflow: hidden;
-  background-color: #76D7C4;
 }
 
 .navigation li {
@@ -53,6 +52,7 @@ button:hover {
 }
 
 .navigation li a {
+  font-family: 'Times New Roman';
   display: block;
   color: white;
   text-align: center;
@@ -71,26 +71,15 @@ button:hover {
 
 h1 {
   text-align: center;
-  color: #76D7C4;
-  text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
 }
 
 h2 {
   text-align: center;
+}
 
 .input-group {
   padding-top: 50px;
 }
-
-/*.my-photo {
-  background-image: url(../images/treesource Bannor.JPG);
-}*/
-
-/*.headshot {*/
-/*    display: block;*/
-/*    margin-left: auto;*/
-/*    margin-right: auto;*/
-/*}*/
 
 .services-list li {
     display: flex;
@@ -100,3 +89,43 @@ h2 {
 
 a {
   text-align: center;
+}
+
+.container-3 {
+	/*border: 1px solid black;*/
+	width: 75%;
+	margin: 0 auto;
+	text-align: center;
+}
+
+.flex-box-rps {
+	display: flex;
+	text-align: center;
+	width: 75%;
+	/*border: 1px solid black;*/
+	padding: 10px;
+	/*flex-wrap: wrap;*/
+	/*flex-direction: row;*/
+	/*justify-content: space-around;*/
+}
+
+.header-text {
+    font-family: 'Times New Roman';
+    justify-content: left;
+    text-align: left;
+    vertical-align: middle;
+    /*border: 1px solid black;*/
+}
+
+.billing {
+    text-align: center;
+}
+
+.billing-options {
+    list-style-type: none;
+}
+
+#contact {
+    font-family: 'Times New Roman';
+}
+

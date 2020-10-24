@@ -9,10 +9,15 @@
     	<div class="billing-query">
 
         {% if current_user.is_authenticated %}
-            <ul class="navigation">
-    			<li><a href="/paperwork/billing/form/">Fill out form</a></li>
-    			<li><a href="/paperwork/billing/query/">Queries</a></li>
-    		</ul>
+
+            <div class="container-3">
+                <div class=flex-box-rps>
+                    <ul class="billing-options">
+            			<li><a href="/paperwork/billing/form/">Fill out form</a></li>
+            			<li><a href="/paperwork/billing/query/">Queries</a></li>
+            		</ul>
+                </div>
+            </div>
 
         {% endif %}
         </div>

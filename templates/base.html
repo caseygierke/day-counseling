@@ -6,36 +6,66 @@
 	<link rel="stylesheet" type="text/css" href="/static/styles/styles.css">
 	<link rel="stylesheet" type="text/css" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
 </head>
-<body>
+<body class="gradient">
 	<div class="navigation">
 		<ul class="navigation">
-			<li class="active"><a href="/">Home</a></li>
-			<li><a href="/about/">About</a></li>
-			<li><a href="/services/">Our Services</a></li>
-			<li><a href="/contact/">Contact</a></li>
-			<li><a href="/paperwork/">Paperwork</a></li>
+			<li id='home' class="active"><a href="/">Home</a></li>
+			<li id='about'><a href="/about/">About</a></li>
+			<li id='services'><a href="/services/">Our Services</a></li>
+			<li id='contact'><a href="/contact/">Contact</a></li>
+			<li id='paperwork'><a href="/paperwork/">Paperwork</a></li>
 			{% if current_user.is_authenticated %}
-                <li><a href="{{ url_for('logout') }}">Log out</a></li>
-            {% else %}
-                <li><a href="{{ url_for('login') }}">Log in</a></li>
+
+                <li id='emdr'><a href="/emdr/">EMDR Bar</a></li>
+                <li id='logout'><a href="/logout/">Log Out</a></li>
+
             {% endif %}
 
 		</ul>
 	</div>
 
-	<div id="content">
-	    {% block content %}{% endblock %}
-
-		<img class="headshot" src="/static/images/Courtney.png" height=600 style="display: block; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto; padding: 20px;">
-		<div id="contact">
-			<h1>Contact</h1>
-			<p>We would love to hear from you. You can contact us at <br>
-			    Courtney Day-Gierke, LPCC
-				(505) 259-5761<br>
-				<a href="mailto:abetterdayabq@gmail.com">abetterdayabq@gmail.com</a></p>
-
+	<div class=container-3>
+		<div class="flex-box-rps" id="flex-box-rps-div">
+			<img class="logo" src="/static/images/ABDC Logo.png" height=200 style="display: block; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto; padding: 20px;">
+            <div class="header-text">
+                <h1>A Better Day</h1>
+                <h1>Counseling</h1>
+                <h3>Courtney Day-Gierke, LPCC</h3>
+            </div>
 		</div>
 	</div>
+
+
+	{% block content %}{% endblock %}
+
+	<img class="headshot" src="/static/images/Courtney.png" height=600 style="display: block; margin-left: auto; margin-right: auto; margin-top: auto; margin-bottom: auto; padding: 20px;">
+	<div id="contact">
+		<h1>Contact</h1>
+		<p>We would love to hear from you. You can contact us at <br>
+		    Courtney Day-Gierke, LPCC
+			(505) 259-5761<br>
+			<a href="mailto:abetterdayabq@gmail.com">abetterdayabq@gmail.com</a></p>
+		</div>
+	</div>
+
+    <script>
+        // Control active tab highlighting
+
+        // Get list of elements
+        linkList = document.querySelectorAll('.navigation li');
+        // Get endpoint from id of first div
+        page = {{ request.endpoint }}[0].id;
+
+        // Loop through links to determine active
+        linkList.forEach(function (link) {
+            // Check if link equals current page
+            if (link.id == page) {
+                link.className = 'active';
+            } else {
+                link.className = '';
+            }
+        })
+    </script>
 
 </body>
 </html>

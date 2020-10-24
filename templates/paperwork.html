@@ -1,20 +1,18 @@
 {% extends "base.html" %}
 {% block content %}
 
-	<div class="bannor">
-		<h1><br>A Better Day Counseling<br><br></h1>
-	</div>
-
 	<div class="our-content">
-		<h1>Paperwork</h1>
+		<div id="paperwork">
+    		<h1>Paperwork</h1>
 
-        {% if current_user.is_authenticated %}
-        <div class="billing">
-            <a href="/paperwork/billing/">Billing</a></li>
-        </div>
-        {% endif %}
+            {% if current_user.is_authenticated %}
+            <div class="billing">
+                <a href="/paperwork/billing/">Billing</a></li>
+            </div>
+            {% endif %}
 
-		<p>*Downloads to go here*</p>
+    		<p>*Downloads to go here*</p>
+    	</div>
 	</div>
 
 {% endblock %}
