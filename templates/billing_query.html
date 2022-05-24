@@ -13,38 +13,65 @@
             <!--Link back to billing-->
             <a href="/paperwork/billing/">Back to Billing</a>
 
-            <!--Get all entries-->
-            <p>All Results</p>
-            <div class="container">
-                {% for record in allRecords %}
-                    <div class="row">
-                        {{ record.client_id, record.billed, record.paid }}
-                    </div>
-                {% endfor %}
-            </div>
-
             <!--Get those that need to be billed-->
-            <p>Need to bill</p>
+            <h1>Need to bill- Client</h1>
             <div class="container">
-                {% for record in billedRecords %}
-                    {% if record.billed == 'n' %}
-                        <div class="row">
-                            {{ record.client_id, record.billed, record.paid }}
-                        </div>
-                    {% endif %}
-                {% endfor %}
+                {% if billRowsClient|length > 0 %}
+                    <form method="post">
+                        {% for record in billRowsClient %}
+                            <div class="row">
+                                 Client # {{ record[0] }}: {{ record[1] }} sessions- ${{ record[2] }}
+                            <input type="checkbox" name="client" id="{{ record.client_id }}" value="{{ record.date }}">
+                            </div>
+                        {% endfor %}
+                        <input type="submit">
+                    </form>
+                {% else %}
+                    <div class="row">
+                        Client billing up to date
+                    </div>
+                {% endif %}
             </div>
 
-            <!--Get those that need to be billed again-->
-            <p>Haven't been paid yet so need to bill again</p>
+            <!--Get those that need to be billed to insurance-->
+            <h1>Need to bill- Insurance</h1>
             <div class="container">
-                {% for record in unpaidRecords %}
-                    {% if record.paid == 'n' %}
-                        <div class="row">
-                            {{ record.client_id, record.billed, record.paid }}
-                        </div>
-                    {% endif %}
-                {% endfor %}
+                {% if needToBillInsurance|length > 0 %}
+                    <form method="post">
+                        {% for record in needToBillInsurance %}
+                            <div class="row">
+                                Client # {{ record.client_id }}: Seen on {{ record.date.month }}/{{ record.date.day }}/{{ record.date.year }}-  Billed?
+                            <input type="checkbox" name="billed" id="{{ record.client_id }}" value="{{ record.date }}">
+                            </div>
+                        {% endfor %}
+                        <input type="submit">
+                    </form>
+                {% else %}
+                    <div class="row">
+                        Insurance billing up to date
+                    </div>
+                {% endif %}
+            </div>
+
+            <!--Get those that need to be paid by insurance-->
+            <h1>Payment Pending- Insurance</h1>
+            <div class="container">
+                {% if pendingInsurance|length > 0 %}
+                    <form method="post">
+                        {% for record in pendingInsurance %}
+                            <div class="row">
+                                Client # {{ record.client_id }}: Seen on {{ record.date.month }}/{{ record.date.day }}/{{ record.date.year }}
+                                Billed on {{ record.date_submitted.month }}/{{ record.date_submitted.day }}/{{ record.date_submitted.year }}-  Paid?
+                            <input type="checkbox" name="paid" id="{{ record.client_id }}" value="{{ record.date }}">
+                            </div>
+                        {% endfor %}
+                        <input type="submit">
+                    </form>
+                {% else %}
+                    <div class="row">
+                        Insurance payments are all in
+                    </div>
+                {% endif %}
             </div>
 
             <!--View previousRate-->
@@ -57,6 +84,16 @@
                         <!--{{ previousRate }}-->
                     </div>
 
+                {% endfor %}
+            </div>
+
+            <!--Get all entries-->
+            <p>All Results</p>
+            <div class="container">
+                {% for record in allRecords %}
+                    <div class="row">
+                        {{ record.client_id, record.billed, record.paid }}
+                    </div>
                 {% endfor %}
             </div>
 

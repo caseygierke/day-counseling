@@ -22,11 +22,11 @@
 2020-08-28 16:18:29.150472: <Billing 9> ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__mapper__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__table__', '__tablename__', '__weakref__', '_decl_class_registry', '_sa_class_manager', '_sa_instance_state', 'billed', 'client_id', 'counselor', 'date', 'earned', 'id', 'metadata', 'mileage', 'notes', 'paid', 'payment_method', 'query', 'query_class', 'rate', 'time']
 2020-08-28 16:18:29.163964: 70.0
 2020-08-28 16:18:29.187180: 2, <class 'str'>, <class 'float'>
-2020-08-28 16:24:16.127662: 
+2020-08-28 16:24:16.127662:
 2020-08-28 16:24:16.411842: <Billing 10> ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__mapper__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__table__', '__tablename__', '__weakref__', '_decl_class_registry', '_sa_class_manager', '_sa_instance_state', 'billed', 'client_id', 'counselor', 'date', 'earned', 'id', 'metadata', 'mileage', 'notes', 'paid', 'payment_method', 'query', 'query_class', 'rate', 'time']
 2020-08-28 16:24:16.497519: 70.0
 2020-08-28 16:24:16.583623: None, <class 'NoneType'>, <class 'float'>
-2020-08-28 16:27:07.518878: 
+2020-08-28 16:27:07.518878:
 2020-08-28 16:27:07.575888: None
 2020-08-28 16:29:44.278642: None
 2020-08-28 16:29:44.366499: None
@@ -52,3 +52,69 @@
 2020-08-28 17:30:35.302860: previousSession: <Billing 17> ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__mapper__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__table__', '__tablename__', '__weakref__', '_decl_class_registry', '_sa_class_manager', '_sa_instance_state', 'billed', 'client_id', 'counselor', 'date', 'earned', 'id', 'metadata', 'mileage', 'notes', 'paid', 'payment_method', 'query', 'query_class', 'rate', 'time']
 2020-10-23 17:24:02.477168: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
 2020-10-23 22:40:14.765025: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-02 22:13:08.454283: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-02 22:19:56.522593: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-02 22:36:55.957684: previousSession: <Billing 1> ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__mapper__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__table__', '__tablename__', '__weakref__', '_decl_class_registry', '_sa_class_manager', '_sa_instance_state', 'billed', 'client_id', 'counselor', 'date', 'earned', 'id', 'insurance_amount', 'insurance_billed', 'insurance_paid', 'metadata', 'mileage', 'notes', 'paid', 'payment_method', 'query', 'query_class', 'rate', 'time']
+2020-12-03 00:11:40.410984: SELECT billing.id AS billing_id, billing.date AS billing_date, billing.client_id AS billing_client_id, billing.counselor AS billing_counselor, billing.time AS billing_time, billing.mileage AS billing_mileage, billing.billed AS billing_billed, billing.paid AS billing_paid, billing.rate AS billing_rate, billing.earned AS billing_earned, billing.payment_method AS billing_payment_method, billing.insurance_billed AS billing_insurance_billed, billing.insurance_paid AS billing_insurance_paid, billing.insurance_amount AS billing_insurance_amount, billing.notes AS billing_notes
+FROM billing
+WHERE billing.paid = %(paid_1)s ORDER BY billing.client_id
+2020-12-03 00:25:18.979314: [{'id': 1, 'date': datetime.datetime(2020, 12, 2, 15, 28), 'client_id': 500, 'counselor': 'CDG', 'time': 1.0, 'mileage': 0.0, 'billed': 'n', 'paid': 'n', 'rate': 50.0, 'earned': 0.0, 'payment_method': None, 'insurance_billed': None, 'insurance_paid': None, 'insurance_amount': None, 'notes': 'Good work!'}, {'id': 3, 'date': datetime.datetime(2020, 12, 2, 16, 19, 38), 'client_id': 500, 'counselor': 'CDG', 'time': 1.0, 'mileage': 0.0, 'billed': 'n', 'paid': 'n', 'rate': 50.0, 'earned': 50.0, 'payment_method': 'PayPal', 'insurance_billed': 'n', 'insurance_paid': 'n', 'insurance_amount': None, 'notes': 'yes'}, {'id': 5, 'date': datetime.datetime(2020, 12, 2, 16, 19, 38), 'client_id': 500, 'counselor': 'CDG', 'time': 1.0, 'mileage': 0.0, 'billed': 'n', 'paid': 'n', 'rate': 35.0, 'earned': 35.0, 'payment_method': 'PayPal', 'insurance_billed': 'n', 'insurance_paid': 'n', 'insurance_amount': None, 'notes': 'hey'}, {'id': 2, 'date': datetime.datetime(2020, 12, 2, 16, 19, 38), 'client_id': 501, 'counselor': 'CDG', 'time': 1.0, 'mileage': 0.0, 'billed': 'n', 'paid': 'n', 'rate': 50.0, 'earned': 0.0, 'payment_method': None, 'insurance_billed': 'n', 'insurance_paid': 'n', 'insurance_amount': None, 'notes': 'She sucks'}, {'id': 4, 'date': datetime.datetime(2020, 12, 2, 16, 19, 38), 'client_id': 501, 'counselor': 'CDG', 'time': 1.0, 'mileage': 0.0, 'billed': 'n', 'paid': 'n', 'rate': 75.0, 'earned': 75.0, 'payment_method': 'Venmo', 'insurance_billed': 'n', 'insurance_paid': 'n', 'insurance_amount': None, 'notes': 'No'}]
+2020-12-03 00:31:57.616941: Client #: 500, 85.0
+2020-12-03 00:31:57.620816: Client #: 500, 0.0
+2020-12-03 00:32:50.222540: Client #: 500, 85.0
+2020-12-03 00:32:50.226757: Client #: 500, 0.0
+2020-12-03 00:38:15.994385: Client #: 500, 85.0
+2020-12-03 00:38:15.997993: Client #: 500, 0.0
+2020-12-03 00:42:01.105620:
+New Session
+2020-12-03 00:42:01.109462: Client #: 500, lastClient: 500, 0.0
+2020-12-03 00:42:01.112725:
+New Session
+2020-12-03 00:42:01.122915: Client #: 500, lastClient: 500, 0.0
+2020-12-03 00:42:01.130151:
+New Session
+2020-12-03 00:42:01.135629: Client #: 500, lastClient: 500, 50.0
+2020-12-03 00:42:01.140215:
+New Session
+2020-12-03 00:42:01.145975: Client #: 501, lastClient: 500, 85.0
+2020-12-03 00:42:01.152476:
+New Session
+2020-12-03 00:42:01.159579: Client #: 501, lastClient: 500, 0.0
+2020-12-03 00:43:55.798075:
+New Session
+2020-12-03 00:43:55.805544: Client #: 500, lastClient: 500, 0.0
+2020-12-03 00:43:55.811225: Client #: 500, lastClient: 500, 0.0
+2020-12-03 00:43:55.816534: Client #: 500, lastClient: 500, 50.0
+2020-12-03 00:43:55.820023: Client #: 501, lastClient: 500, 85.0
+2020-12-03 00:43:55.823359: Client #: 501, lastClient: 501, 0.0
+2020-12-03 00:48:02.724414:
+New Session
+2020-12-03 00:48:02.730619: Client #: 500, lastClient: 500, 0.0
+2020-12-03 00:48:02.734806: Client #: 500, lastClient: 500, 0.0
+2020-12-03 00:48:02.739156: Client #: 500, lastClient: 500, 50.0
+2020-12-03 00:48:02.743851: Client #: 501, lastClient: 500, 85.0
+2020-12-03 00:48:02.751120: Client #: 501, lastClient: 501, 0.0
+2020-12-16 18:34:57.063774: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-16 18:45:54.018948: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-16 18:47:44.203493: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-16 22:35:44.104010: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-16 22:35:44.110828: Earned= None
+2020-12-16 23:05:30.626473: Billed= ['on']
+2020-12-16 23:31:20.646411: Billed= ['2020-12-16 12:47:39']
+2020-12-16 23:35:47.787963: Billed= ['2020-12-16 16:35:15']
+2020-12-16 23:38:08.203066: Billed= ['2020-12-16 12:47:39', '2020-12-16 16:35:15']
+2020-12-16 23:48:42.024089: Billed= ['2020-12-16 12:47:39']
+2020-12-16 23:53:45.353769: Billed= ['2020-12-16 12:47:39']
+2020-12-16 23:55:28.166434: Billed= ['2020-12-16 12:47:39']
+2020-12-16 23:55:28.172732: SQL= UPDATE billing SET insurance_billed = 'y' WHERE date = 2020-12-16 12:47:39
+2020-12-16 23:57:06.863412: Billed= ['2020-12-16 12:47:39']
+2020-12-16 23:57:06.869915: SQL= UPDATE billing SET insurance_billed = 'y' WHERE date = '2020-12-16 12:47:39'
+2020-12-16 23:57:06.907956: I should have changed it
+2020-12-17 00:02:59.771524: Billed= ['2020-12-16 12:47:39']
+2020-12-17 00:14:41.749979: Billed= ['2020-12-16 16:35:15']
+2020-12-17 00:17:23.635336: Billed= ['2020-12-16 12:47:39']
+2020-12-17 00:26:42.848795: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2020-12-17 05:27:35.677890: previousSession: <Billing 2> ['__class__', '__delattr__', '__dict__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__mapper__', '__module__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__', '__table__', '__tablename__', '__weakref__', '_decl_class_registry', '_sa_class_manager', '_sa_instance_state', 'billed', 'client_id', 'counselor', 'date', 'date_paid', 'date_submitted', 'earned', 'id', 'insurance_amount', 'insurance_billed', 'insurance_paid', 'metadata', 'mileage', 'notes', 'paid', 'payment_method', 'query', 'query_class', 'rate', 'time']
+2021-01-23 04:56:52.738570: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2021-01-23 05:01:19.460378: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']
+2021-01-27 03:26:51.326933: previousSession: None ['__bool__', '__class__', '__delattr__', '__dir__', '__doc__', '__eq__', '__format__', '__ge__', '__getattribute__', '__gt__', '__hash__', '__init__', '__init_subclass__', '__le__', '__lt__', '__ne__', '__new__', '__reduce__', '__reduce_ex__', '__repr__', '__setattr__', '__sizeof__', '__str__', '__subclasshook__']

@@ -4,11 +4,11 @@ h1 {
 }
 
 #screenContainer {}
-body {
-  background: #111;
-  color: #f8f8f8;
-  text-align: center;
-}
+/*body {*/
+/*  background: #111;*/
+/*  color: #f8f8f8;*/
+/*  text-align: center;*/
+/*}*/
 
 canvas {
   background: #f8f8f8;
@@ -26,6 +26,14 @@ canvas {
 	padding: 10px;
 	justify-content: space-around;
 	display: flex;
+}
+
+#background-color, #ball-color, #speed, #repetitions {
+	border-radius: 8px;
+}
+
+#start-stop {
+    border: 1px solid black;
 }
 
 input {

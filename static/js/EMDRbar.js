@@ -1,8 +1,16 @@
 
 
 window.onload = function() {
+    // Get nav links
+    let links = document.getElementById('navigation-ul');
+    // Loop through links
+    // for (link of links) {
+    //     console.log(link);
+        // Change nav link color
+    // };
+
     // Remove header
-    document.getElementsByClassName('container-3')[0].outerHTML="";
+    document.getElementsByClassName('header-container')[0].outerHTML="";
     document.getElementById("start-stop").addEventListener("click", startStop);
     document.getElementById("background-color").addEventListener("change", changeBackgroundColor);
     document.getElementById("ball-color").addEventListener("change", changeColor);
@@ -15,10 +23,10 @@ window.onload = function() {
 let canvas, ctx, ball
 let move = false;
 let repetitions = 30;
-let speed = 10;
+let speed = 15;
 // Define color
 color = 'blue';
-backgroundColor = 'grey';
+backgroundColor = 'black';
 
 // runs once at the beginning
 // loads any data and kickstarts the loop
@@ -26,7 +34,7 @@ function init () {
 
   // Create dropdown for background color options
   var select = document.getElementById("background-color");
-  var colors = ['Grey', 'Red', 'Blue', 'Green', 'White', 'Black', 'Purple'];
+  var colors = ['Black', 'Grey', 'Red', 'Blue', 'Green', 'White', 'Purple'];
 
   // Enhanced/ More pythonic approach to for loop
   colors.forEach(function (color){
@@ -61,7 +69,7 @@ function init () {
 
   // Create dropdown for speeds
   var select = document.getElementById("speed");
-  var speeds = ['Medium', 'Low', 'High']
+  var speeds = ['High', 'Medium', 'Low']
 
   // Enhanced/ More pythonic approach to for loop
   speeds.forEach(function (speed){

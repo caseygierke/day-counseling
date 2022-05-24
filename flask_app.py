@@ -5,6 +5,10 @@ from flask_sqlalchemy import SQLAlchemy
 from flask_migrate import Migrate
 from flask_login import login_user, LoginManager, UserMixin, logout_user, login_required, current_user
 from werkzeug.security import check_password_hash
+import pymysql.cursors
+# import environ
+import os
+import configparser
 
 # --------------------------------------
 # Define functions
@@ -22,9 +26,75 @@ def checkNone(object):
     else:
         return object
 
+# Define function for getting data from DB
+def DB_get(SQL):
+	db = pymysql.connect(host=config['mysql']['hostname'], user=config['mysql']['username'], password=config['mysql']['password'], db=config['mysql']['databasename'], charset='utf8mb4', cursorclass=pymysql.cursors.DictCursor, local_infile=True)
+	db.autocommit = True
+
+	# Prepare a cursor object using cursor() method
+	cursor = db.cursor()
+	cursor.execute(SQL)
+	result = cursor.fetchall()
+	# Disconnect from server
+	db.close()
+	return result
+
+# Define a database command
+def DB(SQL):
+    cnxn = pymysql.connect(host=config['mysql']['hostname'], user=config['mysql']['username'], password=config['mysql']['password'], db=config['mysql']['databasename'], charset='utf8mb4', cursorclass=pymysql.cursors.DictCursor, local_infile=True)
+
+    cursor = cnxn.cursor()
+    cursor.execute(SQL)
+    cnxn.commit()
+    cnxn.close()
+
+# Define queryResultToRows
+# * Looks like this won't work because we want to report different results and look at different columns
+def queryResultToRows(queryResult):
+
+    # Define empty billRows
+    rowList = []
+
+    # Initialize variables
+    lastClient = queryResult[0]['client_id']
+    sessions = 0
+    bill = queryResult[0]['earned']
+
+    # logTo('\nNew Session')
+
+    # Loop through queryResult to build out rows
+    for record in queryResult:
+
+        # logTo(f"Client #: {record['client_id']}, lastClient: {lastClient}, {bill}")
+        if record['client_id'] != lastClient:
+
+            # Log to file
+            # logTo(f'Client #: {lastClient}, {bill}')
+
+            # rowList.append(f'Client # {lastClient}:\t{sessions} sessions-\t${bill}')
+            rowList.append([lastClient, sessions, bill])
+            sessions = 1
+            bill = record['earned']
+        else:
+            sessions += 1
+            bill += record['earned']
+        lastClient = record['client_id']
+
+    # Add last item
+    # rowList.append(f'Client # {lastClient}:\t{sessions} sessions-\t${bill}')
+    rowList.append([lastClient, sessions, bill])
+    return rowList
+
 # --------------------------------------
 # INPUTS
 # --------------------------------------
+
+# Define path
+path = os.path.abspath(os.path.dirname(__file__))
+
+# Get configuration info
+config = configparser.ConfigParser()
+config.read(path+os.sep+'config.ini')
 
 app = Flask(__name__)
 app.config["DEBUG"] = True
@@ -35,9 +105,15 @@ db = SQLAlchemy(app)
 # Create a migration
 migrate = Migrate(app, db)
 
-app.secret_key = "oewjisdfklmxciejsdfkl"
+# Get environmental variables
+app.secret_key = config['app']['SECRET_KEY']
+
 login_manager = LoginManager()
 login_manager.init_app(app)
+
+# --------------------------------------
+# Define DB tables
+# --------------------------------------
 
 # Previous Comment class
 class Comment(db.Model):
@@ -52,15 +128,20 @@ class Billing(db.Model):
 
     id = db.Column(db.Integer, primary_key=True)
     date = db.Column(db.DateTime, default=datetime.datetime.utcnow() - datetime.timedelta(hours=6))
-    client_id = db.Column(db.String(50))
+    client_id = db.Column(db.Integer)
     counselor = db.Column(db.String(50), default='CDG')
     time = db.Column(db.Float, default=1)
     mileage = db.Column(db.Float, default=0)
     billed = db.Column(db.String(5), default='n')
     paid = db.Column(db.String(5), default='n')
-    rate = db.Column(db.Float, default=50)
-    earned = db.Column(db.Float, default=0)
+    rate = db.Column(db.Float, default=60)
+    earned = db.Column(db.Float, default=60)
     payment_method = db.Column(db.String(50), nullable=True)
+    insurance_billed = db.Column(db.String(5), default='n')
+    insurance_paid = db.Column(db.String(5), default='n')
+    insurance_amount = db.Column(db.Float)
+    date_submitted = db.Column(db.DateTime, nullable=True)
+    date_paid = db.Column(db.DateTime, nullable=True)
     notes = db.Column(db.String(1000))
 
 # class User(UserMixin):
@@ -90,17 +171,18 @@ def load_user(user_id):
     # return all_users.get(user_id)
     return User.query.filter_by(username=user_id).first()
 
-SQLALCHEMY_DATABASE_URI = "mysql+mysqlconnector://{username}:{password}@{hostname}/{databasename}".format(
-    username="caseygierke",
-    password="m3ntalH3!",
-    hostname="caseygierke.mysql.pythonanywhere-services.com",
-    # databasename="caseygierke$comments",
-    databasename="caseygierke$better_day_billing",
-    # databasename="caseygierke$dummyempty",
-)
+# --------------------------------------
+# Setup app variables
+
+SQLALCHEMY_DATABASE_URI = f"mysql+mysqlconnector://{config['mysql']['username']}:{config['mysql']['password']}@{config['mysql']['hostname']}/{config['mysql']['databasename']}"
+
 app.config["SQLALCHEMY_DATABASE_URI"] = SQLALCHEMY_DATABASE_URI
 app.config["SQLALCHEMY_POOL_RECYCLE"] = 299
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
+# --------------------------------------
+# Define views
+# --------------------------------------
 
 # Define home view
 @app.route("/")
@@ -172,6 +254,7 @@ def billing_form():
 
     # Rate
     Rate=checkNone(request.form.get("rate"))
+
     # Check if there is a previous rate
     if Rate == None:
         # Query the last rate the client paid
@@ -185,21 +268,25 @@ def billing_form():
 
     # Earned
     Earned=checkNone(request.form.get("earned"))
+
     # Check that there is not a supplied value for earned and that we know something about rate
-    if Earned == None and Rate != None:
-        # Check if we have a time value
-        if Time != None:
+    if Earned == None:
+        if Rate != None:
+            # Check if we have a time value
+            if Time != None:
 
-            # Update the Time and Rate variables to be a float
-            Time = float(Time)
-            Rate = float(Rate)
-            # logTo(f"Time: {Time}, {type(Time)}, Rate: {Rate}, {type(Rate)}")
+                # Update the Time and Rate variables to be a float
+                Time = float(Time)
+                Rate = float(Rate)
+                # logTo(f"Time: {Time}, {type(Time)}, Rate: {Rate}, {type(Rate)}")
 
-            # Calculate earnings
-            Earned = Rate*Time
-        else:
-            # Assume time is 1 hour
-            Earned = Rate*1
+                # Calculate earnings
+                Earned = Rate*Time
+            else:
+                # Assume time is 1 hour
+                Earned = 60
+    else:
+        Earned = 60
 
     # Payment_method
     Payment_method=checkNone(request.form.get("payment_method"))
@@ -228,6 +315,9 @@ def billing_form():
                             rate=Rate,
                             earned=Earned,
                             payment_method=Payment_method,
+                            insurance_billed=None,
+                            insurance_paid=None,
+                            insurance_amount=None,
                             notes=Notes
                             )
 
@@ -242,15 +332,71 @@ def billing_form():
 @app.route("/paperwork/billing/query/", methods=["GET", "POST"])
 def billing_query():
 
+    # Check for changes to make
+    if request.method == 'POST':
+
+        # Get items from billed form
+        billedItems = request.form.getlist('billed')
+
+        # Loop through items
+        for item in billedItems:
+
+            # Build SQL for needToBillClient
+            sql = f"UPDATE billing SET insurance_billed = 'y', date_submitted=NOW() WHERE date = '{item}'"
+
+            # Commit to DB
+            DB(sql)
+
+        # Get items from paid form
+        unpaidItems = request.form.getlist('paid')
+
+        # Loop through items
+        for item in unpaidItems:
+
+            # Build SQL for needToBillClient
+            sql = f"UPDATE billing SET insurance_paid = 'y', date_paid=NOW() WHERE date = '{item}'"
+
+            # Commit to DB
+            DB(sql)
+
+        # I'm not sure what is supposed to happen here
+        return render_template("billing.html")
+
     # Get data from database
     allRecords = Billing.query.all()
     billedRecords = Billing.query.filter(Billing.billed == 'n')
     unpaidRecords = Billing.query.filter(Billing.paid == 'n').group_by(Billing.client_id)
     previousRate = Billing.query.filter(Billing.client_id == 'max').order_by(Billing.date.desc()).limit(1)
 
+    # Build SQL for needToBillClient
+    sql = "SELECT * FROM billing WHERE paid = 'n' ORDER BY client_id"
+    # Query DB
+    needToBillClient = DB_get(sql)
+    # Build rows for frontend
+    billRowsClient = queryResultToRows(needToBillClient)
+
+    # Build SQL for needToBillInsurance
+    sql = "SELECT * FROM billing WHERE insurance_billed = 'n' ORDER BY client_id, date"
+    # Query DB
+    needToBillInsurance = DB_get(sql)
+
+    # Build SQL for pendingInsurance
+    sql = "SELECT * FROM billing WHERE insurance_paid = 'n' ORDER BY client_id, date"
+    # Query DB
+    pendingInsurance = DB_get(sql)
+
+    # Send to frontend
     if request.method == "GET":
         return render_template("billing_query.html",
-                    allRecords=allRecords, billedRecords=billedRecords, unpaidRecords=unpaidRecords, previousRate=previousRate)
+                    allRecords=allRecords,
+                    billedRecords=billedRecords,
+                    unpaidRecords=unpaidRecords,
+                    previousRate=previousRate,
+                    billRowsClient=billRowsClient,
+                    # billRowsInsurance=billRowsInsurance,
+                    needToBillInsurance=needToBillInsurance,
+                    pendingInsurance=pendingInsurance
+                    )
 
     if not current_user.is_authenticated:
         return redirect(url_for("/"))
